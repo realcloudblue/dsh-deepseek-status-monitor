@@ -53,6 +53,14 @@ dsh plugin --profile desktop add "github:realcloudblue/dsh-deepseek-status-monit
 
 Then restart DSH and enable `dsh-deepseek-status-monitor` on the Plugins page.
 
+If you want one command that locates the CLI automatically (Windows PowerShell):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/realcloudblue/dsh-deepseek-status-monitor/main/install.ps1 | iex"
+```
+
+The script checks `PATH`, the standard DSH install folders, and the Windows uninstall registry. Review [install.ps1](https://github.com/realcloudblue/dsh-deepseek-status-monitor/blob/main/install.ps1) before running it. It defaults to the `desktop` profile; for another profile, download the script and run `.\install.ps1 -Profile <name>`.
+
 ### Option 3: Install from the release package
 
 All `dsh` commands in this option assume the CLI is on `PATH`; if it is not, replace `dsh` with the full path shown in Option 2.
