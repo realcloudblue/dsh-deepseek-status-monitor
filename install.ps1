@@ -1,12 +1,18 @@
 [CmdletBinding()]
 param(
     [string]$Profile = 'desktop',
-    [string]$Spec = 'github:realcloudblue/dsh-deepseek-status-monitor'
+    [string]$Spec = 'github:realcloudblue/dsh-deepseek-status-monitor',
+    [string]$DshPath
 )
 
 $ErrorActionPreference = 'Stop'
 
 function Find-DshCli {
+    if ($DshPath) {
+        if (-not (Test-Path -LiteralPath $DshPath)) { throw "指定的 dsh 路径不存在：$DshPath" }
+        return (Resolve-Path -LiteralPath $DshPath).Path
+    }
+
     $command = Get-Command dsh -CommandType Application -ErrorAction SilentlyContinue |
         Select-Object -First 1
     if ($command) { return $command.Source }
