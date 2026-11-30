@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 
 function Find-DshCli {
     if ($DshPath) {
-        if (-not (Test-Path -LiteralPath $DshPath)) { throw "指定的 dsh 路径不存在：$DshPath" }
+        if (-not (Test-Path -LiteralPath $DshPath)) { throw "dsh.cmd not found at: $DshPath" }
         return (Resolve-Path -LiteralPath $DshPath).Path
     }
 
@@ -45,12 +45,12 @@ function Find-DshCli {
         if (Test-Path -LiteralPath $candidate) { return $candidate }
     }
 
-    throw '找不到 dsh CLI。请先安装或打开 DSH 桌面端，或把 DSH 的 resources\runtime\cli\bin 加入 PATH 后重试。'
+    throw 'dsh CLI not found. Install or open DSH Desktop, or add its resources\runtime\cli\bin folder to PATH, then retry.'
 }
 
 $dsh = Find-DshCli
-Write-Host "使用 DSH CLI: $dsh"
-Write-Host "安装 $Spec 到 profile '$Profile' ..."
+Write-Host "Using DSH CLI: $dsh"
+Write-Host "Installing $Spec into profile '$Profile' ..."
 & $dsh plugin --profile $Profile add $Spec
-if ($LASTEXITCODE -ne 0) { throw "安装失败，退出码 $LASTEXITCODE" }
-Write-Host '安装完成。重启 DSH 后到 Settings → Plugins 启用插件。'
+if ($LASTEXITCODE -ne 0) { throw "Install failed with exit code $LASTEXITCODE" }
+Write-Host 'Installed. Restart DSH, then enable the plugin under Settings -> Plugins.'
