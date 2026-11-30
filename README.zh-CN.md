@@ -56,7 +56,7 @@ dsh plugin --profile desktop add "github:realcloudblue/dsh-deepseek-status-monit
 如果想让一条命令自动寻找 CLI（Windows PowerShell）：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/realcloudblue/dsh-deepseek-status-monitor/main/install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://cdn.jsdelivr.net/gh/realcloudblue/dsh-deepseek-status-monitor@main/install.ps1 | iex"
 ```
 
 脚本会依次检查 `PATH`、DSH 常见安装目录和 Windows 卸载注册表。运行前请先查看 [install.ps1](https://github.com/realcloudblue/dsh-deepseek-status-monitor/blob/main/install.ps1)。默认安装到 `desktop` profile；其他 profile 请下载脚本后运行 `.\install.ps1 -Profile <名称>`；非标准安装路径可加 `-DshPath <dsh.cmd 路径>`。
