@@ -59,7 +59,7 @@ If you want one command that locates the CLI automatically (Windows PowerShell):
 powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/realcloudblue/dsh-deepseek-status-monitor/main/install.ps1 | iex"
 ```
 
-The script checks `PATH`, the standard DSH install folders, and the Windows uninstall registry. Review [install.ps1](https://github.com/realcloudblue/dsh-deepseek-status-monitor/blob/main/install.ps1) before running it. It defaults to the `desktop` profile; for another profile, download the script and run `.\install.ps1 -Profile <name>`.
+The script checks `PATH`, the standard DSH install folders, and the Windows uninstall registry. Review [install.ps1](https://github.com/realcloudblue/dsh-deepseek-status-monitor/blob/main/install.ps1) before running it. It defaults to the `desktop` profile; for another profile, download the script and run `.\install.ps1 -Profile <name>`. For a non-standard install path, pass `-DshPath <path-to-dsh.cmd>`.
 
 ### Option 3: Install from the release package
 
