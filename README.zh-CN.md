@@ -23,11 +23,29 @@
 
 ## 安装
 
-本插件以 DSH 插件包（bundle）形式分发，需要安装在某个 DSH profile 里。
+本插件以 DSH 插件包（bundle）形式分发，需要安装在某个 DSH profile 里。推荐方式不需要终端，也不需要 npm。
 
-### 方式一：从 GitHub 直接安装（推荐）
+### 方式一：用 DSH 插件管理器安装（推荐）
 
-终端可用 DSH CLI 时，直接安装公开仓库：
+1. 打开 **设置 → 插件 → 添加插件**；
+2. 粘贴这个 **Git 地址**：
+
+   ```text
+   github:realcloudblue/dsh-deepseek-status-monitor
+   ```
+
+   请用 Git 地址，不要只填包名：本插件从 GitHub 分发，并未发布到 npm。只填 `dsh-deepseek-status-monitor` 可能得到“找不到包”的错误。
+3. 安装；如提示需要重启 DSH，重启后到插件页启用 `dsh-deepseek-status-monitor`。
+
+### 方式二：从终端安装
+
+桌面端自带 CLI，但它的 `bin` 目录不一定在 `PATH` 里。如果提示“`dsh` 不是内部或外部命令”，用完整路径调用（把盘符和安装目录换成你的 DSH 安装位置）：
+
+```powershell
+& "E:\Program Files (x86)\DSH\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "github:realcloudblue/dsh-deepseek-status-monitor"
+```
+
+或者把 `<DSH 安装目录>\resources\runtime\cli\bin` 加进用户 `PATH`，**重新打开**终端后再执行：
 
 ```bash
 dsh plugin --profile desktop add "github:realcloudblue/dsh-deepseek-status-monitor"
@@ -35,7 +53,7 @@ dsh plugin --profile desktop add "github:realcloudblue/dsh-deepseek-status-monit
 
 安装后重启 DSH，到插件页启用 `dsh-deepseek-status-monitor`。
 
-### 方式二：使用安装包
+### 方式三：使用安装包
 
 1. 在深求社区插件页下载 `dsh-deepseek-status-monitor-1.1.0.zip`；
 2. 解压到任意目录，例如 `C:\Users\你\Downloads\dsh-deepseek-status-monitor`；
@@ -54,9 +72,16 @@ Expand-Archive .\dsh-deepseek-status-monitor-1.1.0.zip -DestinationPath .
 dsh plugin --profile desktop add "$PWD\dsh-deepseek-status-monitor"
 ```
 
-### 方式三：交给 Harness 代装
+### 方式四：交给 Harness 代装
 
 把深求社区的插件页链接发给你正在用的 Harness，让它下载安装包、解压后按上面的命令安装即可。安装完成后同样需要重启并确认启用。
+
+### 如果安装仍然失败
+
+- **提示 `dsh` 不是内部或外部命令 / `dsh: command not found`**：CLI 不在 `PATH` 里。使用方式二的完整路径命令，或把 `<DSH 安装目录>\resources\runtime\cli\bin` 加进 `PATH` 后重新打开终端。
+- **添插件时提示“找不到包”**：填 Git 地址 `github:realcloudblue/dsh-deepseek-status-monitor`，不要只填包名；本插件没有发布到 npm。
+- **插件市场搜不到**：深求社区的**全局**搜索目前只覆盖模型、应用、数据集、社区、活动、用户和 Skills，不包含插件页。请到插件库 <https://deepseek.club/plugins> 内搜索。
+- **DSH 内置 Discover 市场**：它只列出在 DSH 里配置过的索引源，不会自动读取深求社区。本插件已提交到 dshmarket 使用的公开 `awesome-dsh-plugin` 目录；即使市场暂时没刷新，也可以用上面的 Git 地址直接安装。
 
 ## 使用
 
