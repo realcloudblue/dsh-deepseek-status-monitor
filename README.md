@@ -23,11 +23,29 @@ A floating DeepSeek dashboard in the top-right corner of the DeepSeek Harness (D
 
 ## Installation
 
-This plugin is distributed as a DSH bundle and must be installed into a DSH profile.
+This plugin is distributed as a DSH bundle and must be installed into a DSH profile. The recommended path needs no terminal and no npm.
 
-### Option 1: Install directly from GitHub (recommended)
+### Option 1: Install with the DSH plugin manager (recommended)
 
-With the DSH CLI available, install the public repository directly:
+1. Open **Settings → Plugins → Add plugin**.
+2. Paste this **Git address**:
+
+   ```text
+   github:realcloudblue/dsh-deepseek-status-monitor
+   ```
+
+   Use the Git address, not the bare package name: the bundle is distributed from GitHub, not npm. Entering `dsh-deepseek-status-monitor` alone can produce a "package not found" error.
+3. Install, restart DSH if prompted, then enable `dsh-deepseek-status-monitor` on the Plugins page.
+
+### Option 2: Install from a terminal
+
+The desktop app ships a CLI, but its `bin` directory is not always on `PATH`. If `dsh` is not recognized, call the CLI by its full path (adjust the drive and installation directory to your DSH installation):
+
+```powershell
+& "E:\Program Files (x86)\DSH\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "github:realcloudblue/dsh-deepseek-status-monitor"
+```
+
+Or add `<DSH install>\resources\runtime\cli\bin` to your user `PATH`, open a **new** terminal, and run:
 
 ```bash
 dsh plugin --profile desktop add "github:realcloudblue/dsh-deepseek-status-monitor"
@@ -35,7 +53,7 @@ dsh plugin --profile desktop add "github:realcloudblue/dsh-deepseek-status-monit
 
 Then restart DSH and enable `dsh-deepseek-status-monitor` on the Plugins page.
 
-### Option 2: Install from the package
+### Option 3: Install from the release package
 
 1. Download `dsh-deepseek-status-monitor-1.1.0.zip` from the DeepSeek.club community plugin page.
 2. Extract it to any directory, for example `C:\Users\you\Downloads\dsh-deepseek-status-monitor`.
@@ -54,9 +72,16 @@ Expand-Archive .\dsh-deepseek-status-monitor-1.1.0.zip -DestinationPath .
 dsh plugin --profile desktop add "$PWD\dsh-deepseek-status-monitor"
 ```
 
-### Option 3: Let Harness install it
+### Option 4: Let Harness install it
 
 Send the DeepSeek.club plugin page link to the Harness you are using and ask it to download the package, extract it, and run the command above. After installation, restart DSH and confirm that the plugin is enabled.
+
+### If installation still fails
+
+- **`dsh` is not recognized / `dsh: command not found`**: the CLI is not on `PATH`. Use the full-path command in Option 2, or add `<DSH install>\resources\runtime\cli\bin` to `PATH` and reopen the terminal.
+- **"Package not found" in Add plugin**: use the Git address `github:realcloudblue/dsh-deepseek-status-monitor`, not the bare package name. This bundle is not published on npm.
+- **Marketplace search**: the DeepSeek.club **global** search currently covers models, apps, datasets, community, activities, users and skills, not plugin pages. Use the plugin library at <https://deepseek.club/plugins> and search there.
+- **DSH's built-in Discover marketplace**: it only lists index sources configured in DSH; it does not automatically read DeepSeek.club. This plugin is submitted to the public `awesome-dsh-plugin` directory used by dshmarket, and can always be installed from the Git address above.
 
 ## Usage
 
