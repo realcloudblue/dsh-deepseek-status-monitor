@@ -55,6 +55,8 @@ dsh plugin --profile desktop add "github:realcloudblue/dsh-deepseek-status-monit
 
 ### 方式三：使用安装包
 
+本方式里的 `dsh` 命令都假设 CLI 已在 `PATH`；如果没有，请用方式二给出的完整路径替换 `dsh`。
+
 1. 在深求社区插件页下载 `dsh-deepseek-status-monitor-1.1.0.zip`；
 2. 解压到任意目录，例如 `C:\Users\你\Downloads\dsh-deepseek-status-monitor`；
 3. 在终端执行（把路径换成你的解压目录）：
