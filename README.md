@@ -55,6 +55,8 @@ Then restart DSH and enable `dsh-deepseek-status-monitor` on the Plugins page.
 
 ### Option 3: Install from the release package
 
+All `dsh` commands in this option assume the CLI is on `PATH`; if it is not, replace `dsh` with the full path shown in Option 2.
+
 1. Download `dsh-deepseek-status-monitor-1.1.0.zip` from the DeepSeek.club community plugin page.
 2. Extract it to any directory, for example `C:\Users\you\Downloads\dsh-deepseek-status-monitor`.
 3. In a terminal, run (replace the path with your extraction directory):
